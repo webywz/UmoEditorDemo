@@ -25,7 +25,8 @@
 - `index.html`：CDN 脚本注入与全局库初始化（mammoth、pdfjs workerSrc）
 - `src/main.ts`：应用入口
 - `src/App.vue`：应用根组件（挂载演示组件）
-- `src/components/UmoEditorDemo.vue`：核心演示组件（编辑器 + 文档下载/解析/渲染）
+- `src/components/UmoEditorDemo.vue`：演示页面容器（渲染编辑器、触发加载）
+- `src/composables/useUmoDocumentLoader.ts`：核心逻辑（下载/解析/分块渲染/资源释放/本地存储防护）
 - `documents/`：本地后端保存的文档内容（`*.json`）
 - `.vscode/extensions.json`：推荐使用 Volar（`Vue.volar`）
 
@@ -38,7 +39,8 @@
 ## Vue 与组件写法
 
 - 统一使用 Composition API + `<script setup lang="ts">`
-- 组件内状态使用 `ref` / `computed` 管理，编辑器配置通过 `const options = computed(() => ({}))` 统一输出，并用 `v-bind="options"` 传入
+- 组件内状态使用 `ref` / `computed` 管理；可复用逻辑优先抽到 `src/composables/` 下
+- 编辑器配置通过 `const options = computed(() => ({}))` 统一输出，并用 `v-bind="options"` 传入
 - 事件处理：编辑器创建完成用 `@created` 触发 ready；内容解析异常使用 `@content-error` 兜底收敛 UI 状态
 
 ## 文档转换与资源管理约定
